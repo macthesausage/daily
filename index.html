@@ -15,18 +15,20 @@
       position: fixed; inset: 0 0 auto 0; height: 48px;
       display: flex; align-items: center; gap: .5rem;
       padding: 8px 12px; background: #000; border-bottom: 1px solid #111;
+      flex-wrap: nowrap;
     }
     #title {
-      font-size: 18px; font-weight: bold; margin-right: 1rem; color: var(--fg);
+      font-size: 18px; font-weight: bold; color: var(--fg);
     }
     label { font-size: 12px; color: #aaa; }
     input[type="text"] {
       background: #111; color: var(--fg); border: 1px solid #222;
-      padding: 6px 8px; border-radius: 8px; width: 200px; min-width: 0;
+      padding: 6px 8px; border-radius: 8px; width: 150px; min-width: 0;
     }
     button {
       background: #111; color: var(--fg); border: 1px solid #222;
       padding: 8px 12px; border-radius: 999px; cursor: pointer;
+      white-space: nowrap;
     }
     button:hover { border-color: #444; }
 
@@ -39,8 +41,9 @@
       white-space: pre-wrap; word-wrap: break-word;
     }
     @media (max-width: 480px) {
-      #chrome { height: 56px; flex-wrap: wrap; }
-      #editor { inset: 56px 0 0 0; height: calc(100% - 56px); }
+      #chrome { height: 48px; flex-wrap: nowrap; overflow-x: auto; }
+      #editor { inset: 48px 0 0 0; height: calc(100% - 48px); }
+      input[type="text"] { width: 100px; }
     }
   </style>
 </head>
@@ -49,8 +52,7 @@
     <div id="title">NOTEO</div>
     <label for="name">Filename</label>
     <input id="name" type="text" value="untitled" spellcheck="false" aria-label="Filename (no extension)" />
-    <button id="download" aria-label="Download">Download .txt</button>
-    <div style="margin-left:auto;font-size:12px;color:#666" aria-hidden="true">Ctrl/Cmd+S to download</div>
+    <button id="download" aria-label="Download">Download</button>
   </div>
 
   <textarea id="editor" placeholder="Start typing…" spellcheck="false" autofocus></textarea>
@@ -60,7 +62,6 @@
     const nameInput = document.getElementById('name');
     const downloadBtn = document.getElementById('download');
 
-    // Persist contents locally (simple autosave)
     const KEY = 'darktext.content';
     const NAMEKEY = 'darktext.name';
     editor.value = localStorage.getItem(KEY) || '';
@@ -81,7 +82,6 @@
 
     downloadBtn.addEventListener('click', download);
 
-    // Keyboard shortcut: Ctrl/Cmd+S to download
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
@@ -89,7 +89,6 @@
       }
     });
 
-    // Make Tab insert a tab character
     editor.addEventListener('keydown', (e) => {
       if (e.key === 'Tab') {
         e.preventDefault();
