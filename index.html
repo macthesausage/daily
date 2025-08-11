@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dark Text</title>
+  <title>NOTEO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
   <style>
     :root { --bg:#000; --fg:#fff; }
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); font-family: 'Roboto', monospace; }
 
     /* Top bar */
     #chrome {
       position: fixed; inset: 0 0 auto 0; height: 48px;
       display: flex; align-items: center; gap: .5rem;
       padding: 8px 12px; background: #000; border-bottom: 1px solid #111;
+    }
+    #title {
+      font-size: 18px; font-weight: bold; margin-right: 1rem; color: var(--fg);
     }
     label { font-size: 12px; color: #aaa; }
     input[type="text"] {
@@ -31,7 +35,7 @@
       position: fixed; inset: 48px 0 0 0; width: 100%; height: calc(100% - 48px);
       padding: 24px; border: none; outline: none; resize: none;
       background: var(--bg); color: var(--fg); caret-color: var(--fg);
-      font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font: 16px/1.6 'Roboto', monospace;
       white-space: pre-wrap; word-wrap: break-word;
     }
     @media (max-width: 480px) {
@@ -42,9 +46,10 @@
 </head>
 <body>
   <div id="chrome" role="toolbar" aria-label="Controls">
+    <div id="title">NOTEO</div>
     <label for="name">Filename</label>
     <input id="name" type="text" value="untitled" spellcheck="false" aria-label="Filename (no extension)" />
-    <button id="download" aria-label="Download as .txt">Download .txt</button>
+    <button id="download" aria-label="Download">Download .txt</button>
     <div style="margin-left:auto;font-size:12px;color:#666" aria-hidden="true">Ctrl/Cmd+S to download</div>
   </div>
 
